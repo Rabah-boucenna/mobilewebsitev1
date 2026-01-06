@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Ra7a - The Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Brand Colors */
+            --primary: #4CAF50;
+            --primary-dark: #2E7D32;
+            --primary-surface: #F3F9F4;
+            
+            /* Text & UI */
+            --dark: #0F172A;
+            --slate: #475569;
+            --light-border: #E2E8F0;
+            --white: #FFFFFF;
+        }
+
+        /* --- Base Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--slate);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            line-height: 1.1;
+        }
+
+        a { text-decoration: none; transition: 0.2s ease; }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 5%;
+            border-bottom: 1px solid var(--light-border);
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--slate);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-link:hover { color: var(--primary); }
+
+        /* --- Hero Section with Dot Pattern --- */
+        .hero {
+            padding: 6rem 5% 4rem;
+            text-align: center;
+            /* Modern Dot Pattern Background */
+            background-image: radial-gradient(#4CAF50 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(76, 175, 80, 0.2);
+            z-index: -1;
+            transform: skewX(-10deg);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--slate);
+        }
+
+        /* --- Value Props (Clean Layout) --- */
+        .value-strip {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 2rem 5%;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .value-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-surface);
+            color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .value-text strong { display: block; color: var(--dark); font-size: 0.95rem; }
+        .value-text span { font-size: 0.85rem; color: var(--slate); }
+
+        /* --- Feature Sections (Left/Right Layout) --- */
+        .split-section {
+            padding: 5rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .split-section.reverse {
+            direction: rtl; /* Trick to flip columns visually */
+        }
+        .split-section.reverse > * {
+            direction: ltr; /* Reset text direction */
+        }
+
+        .content-block h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-block p {
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .check {
+            color: var(--primary);
+            margin-top: 4px;
+            font-size: 1rem;
+        }
+
+        /* Visual "UI Cards" instead of generic boxes */
+        .visual-block {
+            background: var(--primary-surface);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+        }
+        
+        .visual-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .visual-card h4 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .visual-card p { font-size: 0.9rem; margin: 0; }
+
+        /* --- Admin Section (Full Width) --- */
+        .admin-banner {
+            background: var(--dark);
+            color: var(--white);
+            padding: 5rem 10%;
+            text-align: center;
+            border-radius: 0;
+        }
+        
+        .admin-banner h2 { color: var(--white); margin-bottom: 1rem; }
+        .admin-banner p { color: #94A3B8; max-width: 600px; margin: 0 auto 3rem; }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item { text-align: left; }
+        .stat-item i { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; display: block; }
+        .stat-item h5 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+        .stat-item span { font-size: 0.9rem; color: #94A3B8; }
+
+        /* --- CTA --- */
+        .cta-simple {
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .app-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            background: var(--dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 24px;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+        .badge:hover { transform: translateY(-3px); }
+        .badge-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+        .badge-text span { font-size: 0.7rem; opacity: 0.8; }
+        .badge-text strong { font-size: 1rem; }
+
+        /* --- Footer (Restored) --- */
+        footer {
+            background: #1b5e20;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .footer-links a:hover { color: white; }
+        
+        footer p { opacity: 0.6; font-size: 0.9rem; }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .split-section, .split-section.reverse { grid-template-columns: 1fr; direction: ltr; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="main.html" class="logo">
+            <svg width="32" height="32" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M256 32L32 224h64v256h112V320h96v160h112V224h64L256 32z" fill="#4CAF50"/>
+            </svg>
+            Ra7a
+        </a>
+        <a href="main.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </nav>
+
+    <section class="hero">
+        <h1>Everything you need to <br><span>manage your home.</span></h1>
+        <p>Ra7a isn't just a list of phone numbers. It's a complete operating system for home services in Algeria.</p>
+    </section>
+
+    <div class="value-strip">
+        <div class="value-item">
+            <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="value-text"><strong>100% Verified</strong><span>Every provider checked</span></div>
+        </div>
+        <div class="value-item">
+            <div class="value-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="value-text"><strong>Local</strong><span>Matches by Wilaya</span></div>
+        </div>
+        <div class="value-item">
+            <div class="value-icon"><i class="fas fa-comments"></i></div>
+            <div class="value-text"><strong>Direct Chat</strong><span>No middleman</span></div>
+        </div>
+    </div>
+
+    <section class="split-section">
+        <div class="content-block">
+            <h2>Find. Book. Relax.</h2>
+            <p>We removed the friction from finding help. No more asking random Facebook groups or risking quality with unknown workers.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-search check"></i> Search by specific category (Plumbing, Cleaning...)</li>
+                <li><i class="fas fa-filter check"></i> Filter instantly by your Wilaya</li>
+                <li><i class="fas fa-bullhorn check"></i> Post a "Demand" and let pros apply to you</li>
+                <li><i class="fas fa-history check"></i> Track booking history and status</li>
+                <li><i class="fas fa-star check"></i> Read genuine reviews before booking</li>
+            </ul>
+        </div>
+        <div class="visual-block">
+            <div class="visual-card">
+                <h4>My Bookings</h4>
+                <p>Status: <span style="color:#F59E0B">Pending</span> • AC Repair</p>
+            </div>
+            <div class="visual-card">
+                <h4>New Message</h4>
+                <p>Plumber Amine: "I can arrive at 2 PM."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="split-section reverse">
+        <div class="content-block">
+            <h2>Grow your business.</h2>
+            <p>For service providers, Ra7a is more than an app—it's a career partner. We bring the customers to you so you can focus on the work.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-id-card check"></i> Professional Profile with Portfolio</li>
+                <li><i class="fas fa-bell check"></i> Real-time notifications for new leads</li>
+                <li><i class="fas fa-paper-plane check"></i> Send custom offers with your price</li>
+                <li><i class="fas fa-chart-line check"></i> Tiered plans to boost visibility</li>
+                <li><i class="fas fa-calendar-check check"></i> Manage your availability schedule</li>
+            </ul>
+        </div>
+        <div class="visual-block" style="background: #FFF8E1;"> <div class="visual-card" style="border-left-color: #F59E0B;">
+                <h4>New Lead Found</h4>
+                <p>Electrical issue in Hydra • Budget: Open</p>
+            </div>
+            <div class="visual-card" style="border-left-color: #F59E0B;">
+                <h4>Verification Status</h4>
+                <p><i class="fas fa-check-circle" style="color:green"></i> Documents Approved</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-banner">
+        <h2>We take safety seriously.</h2>
+        <p>Our dedicated admin team monitors the platform 24/7 to ensure fair pricing, respectful communication, and genuine profiles.</p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fas fa-user-check"></i>
+                <h5>Manual Verification</h5>
+                <span>ID & Certificates</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-gavel"></i>
+                <h5>Dispute Resolution</h5>
+                <span>Fair mediation</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-eye"></i>
+                <h5>Quality Control</h5>
+                <span>Review monitoring</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-simple">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to get started?</h2>
+        <p>Join the community changing home services in Algeria.</p>
+        <div class="app-badges">
+            <a href="#" class="badge">
+                <i class="fab fa-apple" style="font-size: 1.5rem;"></i>
+                <div class="badge-text">
+                    <span>Download on the</span>
+                    <strong>App Store</strong>
+                </div>
+            </a>
+            <a href="#" class="badge">
+                <i class="fab fa-google-play" style="font-size: 1.4rem;"></i>
+                <div class="badge-text">
+                    <span>GET IT ON</span>
+                    <strong>Google Play</strong>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#about">About Us</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#help">Help Center</a>
+            </div>
+            <p>&copy; 2025 Ra7a. All rights reserved. Your comfort, our mission.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
